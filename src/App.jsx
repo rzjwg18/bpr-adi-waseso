@@ -97,7 +97,7 @@ function App() {
     if (!person) return g
     const target = person.level === 0 ? 'Kepala Kantor Kas' : person.level === 1 ? 'Kasie' : person.level === 2 ? 'Kepala Cabang / Kepala Bagian' : person.level === 3 ? 'Kepala Biro' : 'Direktur'
     const exam = Math.floor(45 + Math.random() * 56)
-    if (exam < 70) return addLog({ ...g, staff: g.staff.map(s => s.id === id ? { ...s, exam, performance: Math.max(30, s.performance - 3) } : s }, 'Ujian promosi ' + person.name + ' untuk posisi ' + target + ' belum lulus (nilai ' + exam + ').', 'warn')
+    if (exam < 70) return addLog({ ...g, staff: g.staff.map(s => s.id === id ? { ...s, exam, performance: Math.max(30, s.performance - 3) } : s) }, 'Ujian promosi ' + person.name + ' untuk posisi ' + target + ' belum lulus (nilai ' + exam + ').', 'warn')
     return addLog({ ...g, staff: g.staff.map(s => s.id === id ? { ...s, level: s.level + 1, role: target, exam, performance: Math.min(100, s.performance + 8), salary: s.salary + 1000000 } : s) }, person.name + ' lulus ujian dan dipromosikan menjadi ' + target + ' (nilai ' + exam + ').', 'good')
   })
 
